@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana S — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #7ee8a2;
+    --accent2: #4fc3f7;
+    --accent3: #f7a4d0;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --bright: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(126,232,162,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126,232,162,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    z-index: 1;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126,232,162,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1;
+    color: var(--bright);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.35s forwards;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.65s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .btn-primary {
+    padding: 0.8rem 2rem;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(126,232,162,0.3);
+  }
+
+  .btn-outline {
+    padding: 0.8rem 2rem;
+    background: transparent;
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--accent2);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, color 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-outline:hover {
+    background: var(--accent2);
+    color: var(--bg);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeLeft 0.8s 1s forwards;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--bright);
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(126,232,162,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-card:hover .tag {
+    border-color: rgba(126,232,162,0.3);
+    color: var(--text);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .project-card:hover { border-color: var(--accent2); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.2);
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+
+  .project-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-visual-inner {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    opacity: 0.6;
+    text-align: center;
+    line-height: 2;
+  }
+
+  /* ─── EXPERIENCE / TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.3rem; top: 0.4rem;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-org {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--bright);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .achieve-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-left: 3px solid var(--accent3);
+    transition: transform 0.2s;
+  }
+
+  .achieve-card:hover { transform: translateX(4px); }
+
+  .achieve-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .achieve-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--bright);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .achieve-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .contact-item:hover { border-color: var(--accent); }
+
+  .contact-item-icon {
+    font-size: 1.2rem;
+    width: 2.5rem;
+    text-align: center;
+  }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .contact-item-value:hover { color: var(--accent); }
+
+  .cert-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .cert-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .cert-item {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .cert-item:last-child { border-bottom: none; }
+
+  .cert-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cert-item-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .cert-item-text em {
+    color: var(--accent3);
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── TEST CASES ─── */
+  .tc-toolbar {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    align-items: center;
+  }
+
+  .tc-filter-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tc-filter-btn:hover,
+  .tc-filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(126,232,162,0.06);
+  }
+
+  .tc-filter-btn.active { font-weight: 500; }
+
+  .tc-summary {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .tc-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  table.tc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .tc-table thead {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tc-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .tc-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .tc-table tr:last-child td { border-bottom: none; }
+
+  .tc-table tbody tr {
+    transition: background 0.15s;
+  }
+
+  .tc-table tbody tr:hover {
+    background: rgba(126,232,162,0.03);
+  }
+
+  .tc-table tr.hidden { display: none; }
+
+  .tc-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .tc-module {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .badge-pass   { background: rgba(126,232,162,0.15); color: #7ee8a2; border: 1px solid rgba(126,232,162,0.3); }
+  .badge-fail   { background: rgba(247,100,100,0.15); color: #f76464; border: 1px solid rgba(247,100,100,0.3); }
+  .badge-block  { background: rgba(247,164,64,0.15);  color: #f7a440; border: 1px solid rgba(247,164,64,0.3); }
+
+  .badge-p1 { background: rgba(247,100,100,0.12); color: #f76464; border: 1px solid rgba(247,100,100,0.25); }
+  .badge-p2 { background: rgba(247,164,64,0.12);  color: #f7a440; border: 1px solid rgba(247,164,64,0.25); }
+  .badge-p3 { background: rgba(79,195,247,0.12);  color: #4fc3f7; border: 1px solid rgba(79,195,247,0.25); }
+
+  .badge-functional   { background: rgba(126,232,162,0.08); color: #7ee8a2; border: 1px solid rgba(126,232,162,0.2); }
+  .badge-regression   { background: rgba(79,195,247,0.08);  color: #4fc3f7; border: 1px solid rgba(79,195,247,0.2); }
+  .badge-usability    { background: rgba(247,164,208,0.1);  color: #f7a4d0; border: 1px solid rgba(247,164,208,0.25); }
+  .badge-integration  { background: rgba(167,139,250,0.1);  color: #c4b5fd; border: 1px solid rgba(167,139,250,0.25); }
+  .badge-negative     { background: rgba(247,100,100,0.08); color: #f76464; border: 1px solid rgba(247,100,100,0.2); }
+  .badge-automation   { background: rgba(251,191,36,0.08);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+
+  .tc-steps {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* ─── TEST SUITE DETAIL CARDS ─── */
+  .ts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ts-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .ts-card:hover { border-color: var(--accent2); }
+  .ts-card.ts-card-highlight { border-left: 3px solid var(--accent3); }
+  .ts-card.ts-card-highlight:hover { border-color: var(--accent3); }
+
+  .ts-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .ts-card-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.35rem;
+  }
+
+  .ts-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .ts-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .ts-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    padding-top: 0.2rem;
+  }
+
+  .ts-card.open .ts-toggle { transform: rotate(180deg); }
+
+  .ts-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ts-card.open .ts-body { display: block; }
+
+  .ts-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 1rem 0 0.75rem;
+  }
+
+  .ts-preconditions {
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: rgba(79,195,247,0.05);
+    border-left: 2px solid var(--accent2);
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .ts-step-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  .ts-step-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .ts-step-table thead {
+    background: var(--surface);
+  }
+
+  .ts-step-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ts-step-table td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid rgba(42,42,58,0.6);
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .ts-step-table tr:last-child td { border-bottom: none; }
+
+  .ts-step-table tbody tr:hover { background: rgba(126,232,162,0.02); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translate(20px, -50%); }
+    to   { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sanjana S.</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testcases">Test Cases</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-tag">// QA Engineer & SDET</p>
+    <h1 class="hero-name">Sanjana <span>S.</span></h1>
+    <p class="hero-role">Software Testing · Selenium Automation · Python</p>
+    <p class="hero-desc">MCA graduate skilled in manual and automated testing, SDLC/STLC, defect lifecycle, SQL, and Selenium. Passionate about building quality software through rigorous testing methodologies.</p>
+    <div class="hero-actions">
+      <a href="mailto:sanjana.suresh5899@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="#projects" class="btn-outline">View Projects</a>
+    </div>
+  </div>
+  
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">// 01 — Capabilities</p>
+  <h2 class="section-title reveal">Technical<br><em style="font-style:italic;color:var(--accent)">Skills</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🧪</div>
+      <div class="skill-card-title">Manual Testing</div>
+      <div class="skill-tags">
+        <span class="tag">Smoke</span>
+        <span class="tag">Regression</span>
+        <span class="tag">Functional</span>
+        <span class="tag">Compatibility</span>
+        <span class="tag">Usability</span>
+        <span class="tag">Exploratory</span>
+        <span class="tag">i18N / L10N</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">Automation</div>
+      <div class="skill-tags">
+        <span class="tag">Selenium</span>
+        <span class="tag">Python</span>
+        <span class="tag">Waits &amp; Locators</span>
+        <span class="tag">Cross-Browser</span>
+        <span class="tag">Test Scripts</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🗄️</div>
+      <div class="skill-card-title">Database</div>
+      <div class="skill-tags">
+        <span class="tag">SQL</span>
+        <span class="tag">DDL / DML / DQL</span>
+        <span class="tag">Joins</span>
+        <span class="tag">Subqueries</span>
+        <span class="tag">Normalization</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🐍</div>
+      <div class="skill-card-title">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">Python OOP</span>
+        <span class="tag">Exceptions</span>
+        <span class="tag">File Handling</span>
+        <span class="tag">Decorators</span>
+        <span class="tag">JSON / CSV</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">⚡</div>
+      <div class="skill-card-title">Agile & Tools</div>
+      <div class="skill-tags">
+        <span class="tag">JIRA</span>
+        <span class="tag">Bugzilla</span>
+        <span class="tag">Git</span>
+        <span class="tag">Scrum</span>
+        <span class="tag">Sprint Planning</span>
+        <span class="tag">Bug Triage</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Domain Knowledge</div>
+      <div class="skill-tags">
+        <span class="tag">SDLC</span>
+        <span class="tag">STLC</span>
+        <span class="tag">Defect Life Cycle</span>
+        <span class="tag">Test Case Design</span>
+        <span class="tag">Severity / Priority</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">// 02 — Work</p>
+  <h2 class="section-title reveal">Featured<br><em style="font-style:italic;color:var(--accent)">Projects</em></h2>
+       </div>
+      <div class="project-num">PROJECT / 01 — Academic</div>
+        <h3 class="project-title">iBEHAVE</h3>
+        <p class="project-sub">Behaviour Analysis via Eye Gaze Metrics</p>
+        <p class="project-desc">Analyzed user behavior via eye gaze metrics — studying fixation duration, saccade frequency, and gaze direction to interpret user attention, decision-making, and emotional responses.</p>
+        </div class="project-tech">
+          <span class="tech-tag">Eye Tracking</span>
+          <span class="tech-tag">Data Analysis</span>
+          <span class="tech-tag">UX Research</span>
+          <span class="tech-tag">ML</span>
+       </div>
+    </div>
+    </div>
+      </div>
+  
+      </div>
+      <div class="project-num">PROJECT / 02 — 6 months</div>
+        <h3 class="project-title">Shopperstack</h3>
+        <p class="project-sub">E-Commerce Web App — Testing</p>
+        <p class="project-desc">Designed and executed comprehensive test suites covering functional and integration scenarios for login, cart, and checkout modules. Performed regression and usability testing across critical user journeys. Tracked all defects with severity/priority classifications in JIRA through full resolution cycles.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Manual Testing</span>
+          <span class="tech-tag">Regression</span>
+          <span class="tech-tag">JIRA</span>
+          <span class="tech-tag">Defect Tracking</span>
+          <span class="tech-tag">Usability</span>
+        </div>
+      </div>
+
+       </div>
+ 
+      <div class="project-num">PROJECT / 03 — 4 months</div>
+      <h3 class="project-title">Q-Bank</h3>
+      <p class="project-sub">Online Banking Application</p>
+      <p class="project-desc">Tested money transfer, balance check, and overdraft modules. Validated transaction flows and error handling scenarios. Automated login and transaction workflows using Selenium with Python.</p>
+      <div class="project-tech">
+        <span class="tech-tag">Selenium</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Automation</span>
+        <span class="tech-tag">Transaction Testing</span>
+      </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEST CASES -->
+<section id="testcases">
+  <p class="section-label reveal">// 03 — QA Showcase</p>
+  <h2 class="section-title reveal">Sample<br><em style="font-style:italic;color:var(--accent)">Test Cases</em></h2>
+  <p class="reveal" style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:620px;">A curated selection of real test cases written across projects — demonstrating coverage across functional, regression, negative, usability, integration, and automation scenarios.</p>
+
+  <div class="tc-toolbar reveal">
+    <button class="tc-filter-btn active" data-filter="all">All</button>
+    <button class="tc-filter-btn" data-filter="Functional">Functional</button>
+    <button class="tc-filter-btn" data-filter="Regression">Regression</button>
+    <button class="tc-filter-btn" data-filter="Negative">Negative</button>
+    <button class="tc-filter-btn" data-filter="Integration">Integration</button>
+    <button class="tc-filter-btn" data-filter="Usability">Usability</button>
+    <button class="tc-filter-btn" data-filter="Automation">Automation</button>
+    <span class="tc-summary" id="tc-count">Showing 12 of 12 test cases</span>
+  </div>
+
+  <div class="tc-table-wrap reveal">
+    <table class="tc-table" id="tc-table">
+      <thead>
+        <tr>
+          <th>TC ID</th>
+          <th>Module</th>
+          <th>Test Scenario</th>
+          <th>Steps / Expected Result</th>
+          <th>Type</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- SHOPPERSTACK -->
+        <tr data-type="Functional">
+          <td class="tc-id">TC-SS-001</td>
+          <td class="tc-module">Login</td>
+          <td>Valid credentials login</td>
+          <td class="tc-steps">Enter valid email + password → Click Login<br><strong style="color:var(--accent)">Expected:</strong> User redirected to dashboard</td>
+          <td><span class="badge badge-functional">Functional</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Negative">
+          <td class="tc-id">TC-SS-002</td>
+          <td class="tc-module">Login</td>
+          <td>Login with blank password</td>
+          <td class="tc-steps">Enter valid email, leave password empty → Click Login<br><strong style="color:var(--accent)">Expected:</strong> Inline error "Password is required"</td>
+          <td><span class="badge badge-negative">Negative</span></td>
+          <td><span class="badge badge-p2">P2</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Functional">
+          <td class="tc-id">TC-SS-003</td>
+          <td class="tc-module">Cart</td>
+          <td>Add item to cart and verify count</td>
+          <td class="tc-steps">Navigate to product → Click "Add to Cart"<br><strong style="color:var(--accent)">Expected:</strong> Cart badge increments by 1; item visible in cart</td>
+          <td><span class="badge badge-functional">Functional</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Negative">
+          <td class="tc-id">TC-SS-004</td>
+          <td class="tc-module">Checkout</td>
+          <td>Checkout with empty cart</td>
+          <td class="tc-steps">Navigate to cart with no items → Click "Proceed to Checkout"<br><strong style="color:var(--accent)">Expected:</strong> Button disabled / error "Your cart is empty"</td>
+          <td><span class="badge badge-negative">Negative</span></td>
+          <td><span class="badge badge-p2">P2</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Regression">
+          <td class="tc-id">TC-SS-005</td>
+          <td class="tc-module">Checkout</td>
+          <td>Verify discount code still applies after bug fix</td>
+          <td class="tc-steps">Apply promo code "SAVE10" at checkout<br><strong style="color:var(--accent)">Expected:</strong> 10% discount reflected in order total</td>
+          <td><span class="badge badge-regression">Regression</span></td>
+          <td><span class="badge badge-p2">P2</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Usability">
+          <td class="tc-id">TC-SS-006</td>
+          <td class="tc-module">Login</td>
+          <td>Error message clarity for wrong password</td>
+          <td class="tc-steps">Enter wrong password 3 times<br><strong style="color:var(--accent)">Expected:</strong> Error is descriptive, not generic; lockout warning shown after 3rd attempt</td>
+          <td><span class="badge badge-usability">Usability</span></td>
+          <td><span class="badge badge-p3">P3</span></td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+        </tr>
+
+        <!-- Q-BANK -->
+        <tr data-type="Functional">
+          <td class="tc-id">TC-QB-001</td>
+          <td class="tc-module">Transfer</td>
+          <td>Valid fund transfer between accounts</td>
+          <td class="tc-steps">Enter valid beneficiary account + amount → Submit<br><strong style="color:var(--accent)">Expected:</strong> Transaction success message; balance deducted correctly</td>
+          <td><span class="badge badge-functional">Functional</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Negative">
+          <td class="tc-id">TC-QB-002</td>
+          <td class="tc-module">Transfer</td>
+          <td>Transfer amount exceeds balance</td>
+          <td class="tc-steps">Enter amount greater than available balance → Submit<br><strong style="color:var(--accent)">Expected:</strong> Error "Insufficient funds"; transaction not processed</td>
+          <td><span class="badge badge-negative">Negative</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Integration">
+          <td class="tc-id">TC-QB-003</td>
+          <td class="tc-module">OD Module</td>
+          <td>Overdraft limit respected during transfer</td>
+          <td class="tc-steps">Initiate transfer exceeding balance but within OD limit<br><strong style="color:var(--accent)">Expected:</strong> Transfer allowed; OD utilization reflected in statement</td>
+          <td><span class="badge badge-integration">Integration</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Automation">
+          <td class="tc-id">TC-QB-004</td>
+          <td class="tc-module">Login</td>
+          <td>[Auto] Selenium login workflow</td>
+          <td class="tc-steps">driver.get(url) → sendKeys(user, pwd) → click(loginBtn)<br><strong style="color:var(--accent)">Expected:</strong> Dashboard title asserted via <code style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:0.75rem">assert "Dashboard" in driver.title</code></td>
+          <td><span class="badge badge-automation">Automation</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Automation">
+          <td class="tc-id">TC-QB-005</td>
+          <td class="tc-module">Transfer</td>
+          <td>[Auto] Automated transaction flow</td>
+          <td class="tc-steps">Login → navigate to Transfer → fill form via sendKeys → submit → assert success toast<br><strong style="color:var(--accent)">Expected:</strong> WebDriverWait confirms element visibility within 10s</td>
+          <td><span class="badge badge-automation">Automation</span></td>
+          <td><span class="badge badge-p1">P1</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+
+        <tr data-type="Regression">
+          <td class="tc-id">TC-QB-006</td>
+          <td class="tc-module">Balance</td>
+          <td>Balance check post-transfer (regression)</td>
+          <td class="tc-steps">After fund transfer, navigate to balance summary<br><strong style="color:var(--accent)">Expected:</strong> Available balance = Previous balance − transferred amount</td>
+          <td><span class="badge badge-regression">Regression</span></td>
+          <td><span class="badge badge-p2">P2</span></td>
+          <td><span class="badge badge-block">BLOCKED</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DETAILED TEST SUITE -->
+  <div style="margin-top:3rem;">
+    <p class="section-label reveal" style="margin-bottom:0.5rem;">// From My Test Suite</p>
+    <p class="reveal" style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;max-width:620px;">Full detailed test cases written during training — covering BVA, Integration, and System testing across real-world apps. Click any card to expand all steps.</p>
+
+    <div class="ts-grid reveal">
+
+      <!-- TC 1: Gmail First Name BVA -->
+      <div class="ts-card" onclick="toggleTS(this)">
+        <div class="ts-card-header">
+          <div>
+            <div class="ts-card-id">Gmail_FT_FN_TC01</div>
+            <div class="ts-card-title">Gmail Signup — First Name Field Validation</div>
+            <div class="ts-card-meta">
+              <span class="badge badge-functional">Functional</span>
+              <span class="badge badge-p1">Critical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted)">Module: Signup · 15 steps · BVA + Error Guessing</span>
+            </div>
+          </div>
+          <div class="ts-toggle">▼</div>
+        </div>
+        <div class="ts-body">
+          <div class="ts-meta-row">
+            <span><strong>Project:</strong> Gmail 3.7</span>
+            <span><strong>Req:</strong> 1.1.3</span>
+            <span><strong>Author:</strong> Sanjana</span>
+            <span><strong>Approved:</strong> 17/04/2025</span>
+          </div>
+          <div class="ts-preconditions">
+            <strong>Pre-conditions:</strong> Internet connection, browser settings, roles &amp; permissions verified.
+          </div>
+          <div class="ts-step-table-wrap">
+            <table class="ts-step-table">
+              <thead><tr><th>#</th><th>Scenario</th><th>Step</th><th>Action</th><th>Input</th><th>Expected Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td rowspan="3">Accept 6 alphabets (BVA)</td><td>1</td><td>Open browser, enter URL</td><td>https://www.gmail.com</td><td>Welcome page with Signup &amp; Login buttons</td></tr>
+                <tr><td></td><td>2</td><td>Click 'Signup' button</td><td>N/A</td><td>Signup page with First Name, Last Name, Username, Password fields</td></tr>
+                <tr><td></td><td>3</td><td>Enter 6 alphabets in First Name</td><td>Sushma</td><td>Should be accepted</td></tr>
+                <tr><td>2</td><td>Accept 7 alphabets (BVA)</td><td>4</td><td>Enter 7 alphabets in First Name</td><td>Sanjana</td><td>Should be accepted</td></tr>
+                <tr><td>3</td><td>Accept 12 alphabets (BVA)</td><td>5</td><td>Enter 12 alphabets in First Name</td><td>qwertyuiopas</td><td>Should be accepted</td></tr>
+                <tr><td>4</td><td>Accept 11 alphabets (BVA)</td><td>6</td><td>Enter 11 alphabets in First Name</td><td>qwertyuiopa</td><td>Should be accepted</td></tr>
+                <tr><td>5</td><td>Reject 5 alphabets (BVA)</td><td>7</td><td>Enter 5 alphabets in First Name</td><td>akhil</td><td>Should NOT be accepted</td></tr>
+                <tr><td>6</td><td>Reject 13 alphabets (BVA)</td><td>8</td><td>Enter 13 alphabets in First Name</td><td>qwertyuiopasd</td><td>Should NOT be accepted</td></tr>
+                <tr><td>7</td><td>Accept 10 alphabets (Rule)</td><td>9</td><td>Enter 10 alphabets in First Name</td><td>abcdefghik</td><td>Should be accepted</td></tr>
+                <tr><td>8</td><td>Reject special characters</td><td>10</td><td>Enter special characters</td><td>@#$</td><td>Should NOT be accepted</td></tr>
+                <tr><td>9</td><td>Reject emojis</td><td>11</td><td>Enter emojis</td><td>😂😂😂</td><td>Should NOT be accepted</td></tr>
+                <tr><td>10</td><td>Reject numbers</td><td>12</td><td>Enter 6 numbers</td><td>123456</td><td>Should NOT be accepted</td></tr>
+                <tr><td>11</td><td>Reject alphanumeric</td><td>13</td><td>Enter 7 alphanumeric chars</td><td>abcd123</td><td>Should NOT be accepted</td></tr>
+                <tr><td>12</td><td>Reject other languages</td><td>14</td><td>Enter Kannada letters</td><td>ಕನ್ನಡ</td><td>Should NOT be accepted</td></tr>
+                <tr><td>13</td><td>Reject audio file</td><td>15</td><td>Enter audio file</td><td>.mp4</td><td>Should NOT be accepted</td></tr>
+                <tr><td>14</td><td>Reject video file</td><td>16</td><td>Enter video file</td><td>.mp3</td><td>Should NOT be accepted</td></tr>
+                <tr><td>15</td><td>Reject image file</td><td>17</td><td>Enter image file</td><td>.jpeg</td><td>Should NOT be accepted</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TC 2: Citibank Integration -->
+      <div class="ts-card" onclick="toggleTS(this)">
+        <div class="ts-card-header">
+          <div>
+            <div class="ts-card-id">Citi_AT_IT_TC01</div>
+            <div class="ts-card-title">Citibank — Amount Transfer Between Users</div>
+            <div class="ts-card-meta">
+              <span class="badge badge-integration">Integration</span>
+              <span class="badge badge-p1">Critical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted)">Module: Amount Transfer · 8 steps · Multi-user flow</span>
+            </div>
+          </div>
+          <div class="ts-toggle">▼</div>
+        </div>
+        <div class="ts-body">
+          <div class="ts-meta-row">
+            <span><strong>Project:</strong> Citibank Online CBO 3.2.5</span>
+            <span><strong>Req:</strong> 2.4.6</span>
+            <span><strong>Author:</strong> Teertha</span>
+            <span><strong>Approved:</strong> 18/04/2025</span>
+          </div>
+          <div class="ts-preconditions">
+            <strong>Pre-conditions:</strong> Internet connection; credentials for User A &amp; User B; ₹5000 available in User A's account.
+          </div>
+          <div class="ts-step-table-wrap">
+            <table class="ts-step-table">
+              <thead><tr><th>Step</th><th>Action</th><th>Input</th><th>Expected Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Open browser, enter URL</td><td>https://QA_citi_login.jsp</td><td>Login page displayed</td></tr>
+                <tr><td>2</td><td>Enter User A credentials and click Login</td><td>UN: Defgh / PWD: Pqrst</td><td>Home page displayed</td></tr>
+                <tr><td>3</td><td>Click 'Amount Transfer' button</td><td>N/A</td><td>Amount Transfer page displayed</td></tr>
+                <tr><td>4</td><td>Enter FAN, TAN, Amount and click Transfer</td><td>FAN: 9090909090 / TAN: 6060606060 / Amount: ₹3030</td><td>Confirmation message displayed</td></tr>
+                <tr><td>5</td><td>Click Logout</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>6</td><td>Login as User B</td><td>UN: Mnopq / PWD: Qwertt</td><td>Home page displayed</td></tr>
+                <tr><td>7</td><td>Click 'Amount Balance' button</td><td>N/A</td><td>Balance page shows correct balance (₹3030)</td></tr>
+                <tr><td>8</td><td>Click Logout</td><td>N/A</td><td>Login page displayed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TC 3: Instagram Follow Request -->
+      <div class="ts-card" onclick="toggleTS(this)">
+        <div class="ts-card-header">
+          <div>
+            <div class="ts-card-id">IG_FR_ADH_IT_TC01</div>
+            <div class="ts-card-title">Instagram — Follow Request (3-User Flow)</div>
+            <div class="ts-card-meta">
+              <span class="badge badge-integration">Integration (Adhoc)</span>
+              <span class="badge badge-p1">Critical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted)">Module: Follow Request · 8 steps · User A→B→C</span>
+            </div>
+          </div>
+          <div class="ts-toggle">▼</div>
+        </div>
+        <div class="ts-body">
+          <div class="ts-meta-row">
+            <span><strong>Project:</strong> Instagram Ig 3.6.6</span>
+            <span><strong>Req:</strong> 12.5.4</span>
+            <span><strong>Scenario:</strong> User A sends follow request to User B; User C should NOT see it</span>
+          </div>
+          <div class="ts-preconditions">
+            <strong>Pre-conditions:</strong> App installed, internet connected, credentials for User A, B &amp; C available.
+          </div>
+          <div class="ts-step-table-wrap">
+            <table class="ts-step-table">
+              <thead><tr><th>Step</th><th>Action</th><th>Input</th><th>Expected Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Open Instagram app</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>2</td><td>Login as User A</td><td>UN: ABCD / PWD: abc123</td><td>Home page displayed</td></tr>
+                <tr><td>3</td><td>Search for User B</td><td>User B: abcd</td><td>User account page displayed</td></tr>
+                <tr><td>4</td><td>Click on User B's account</td><td>N/A</td><td>User B Profile page displayed</td></tr>
+                <tr><td>5</td><td>Click 'Follow' button</td><td>N/A</td><td>Follow request sent successfully</td></tr>
+                <tr><td>6</td><td>Logout as User A</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>7</td><td>Login as User C</td><td>UN: USER C / PWD: mnopq</td><td>Home page displayed</td></tr>
+                <tr><td>8</td><td>Click 'Request' button</td><td>N/A</td><td>Follow request from User A should NOT be displayed to User C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TC 4: WhatsApp Image Send -->
+      <div class="ts-card" onclick="toggleTS(this)">
+        <div class="ts-card-header">
+          <div>
+            <div class="ts-card-id">WA_CI_IT_TC02</div>
+            <div class="ts-card-title">WhatsApp — Image Send Between Users</div>
+            <div class="ts-card-meta">
+              <span class="badge badge-integration">Integration</span>
+              <span class="badge badge-p1">Critical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted)">Module: Chat · 8 steps · Cross-device validation</span>
+            </div>
+          </div>
+          <div class="ts-toggle">▼</div>
+        </div>
+        <div class="ts-body">
+          <div class="ts-meta-row">
+            <span><strong>Project:</strong> WhatsApp WA4.5.6</span>
+            <span><strong>Req:</strong> 45.5.6</span>
+            <span><strong>Author:</strong> Abcde · Approved: 18/04/2025</span>
+          </div>
+          <div class="ts-preconditions">
+            <strong>Pre-conditions:</strong> App installed on separate devices; internet connected; both User A &amp; User B registered.
+          </div>
+          <div class="ts-step-table-wrap">
+            <table class="ts-step-table">
+              <thead><tr><th>Step</th><th>Action</th><th>Input</th><th>Expected Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Open WhatsApp as User A</td><td>N/A</td><td>Chat page displayed</td></tr>
+                <tr><td>2</td><td>Click on User B chat</td><td>N/A</td><td>User B chat thread displayed</td></tr>
+                <tr><td>3</td><td>Click 'Attach' icon in message field</td><td>N/A</td><td>Attach options expand</td></tr>
+                <tr><td>4</td><td>Click 'Gallery' icon</td><td>N/A</td><td>Gallery images displayed</td></tr>
+                <tr><td>5</td><td>Select an image and send to User B</td><td>N/A</td><td>Message sent successfully</td></tr>
+                <tr><td>6</td><td>Close User A WhatsApp</td><td>N/A</td><td>User A exited from app</td></tr>
+                <tr><td>7</td><td>Open WhatsApp as User B</td><td>N/A</td><td>Chat page displayed</td></tr>
+                <tr><td>8</td><td>Click on User A chat</td><td>N/A</td><td>Image from User A displayed in chat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TC 5: CBO Overdraft System Test -->
+      <div class="ts-card ts-card-highlight" onclick="toggleTS(this)">
+        <div class="ts-card-header">
+          <div>
+            <div class="ts-card-id">CBO_OD_ST_TC03 <span style="color:var(--accent3);margin-left:0.5rem;font-size:0.65rem;">★ Authored by Sanjana</span></div>
+            <div class="ts-card-title">CBO — Overdraft End-to-End System Test</div>
+            <div class="ts-card-meta">
+              <span class="badge badge-functional">System Test</span>
+              <span class="badge badge-p1">Critical</span>
+              <span style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted)">Module: OD · 30 steps · Interest + Fee validation</span>
+            </div>
+          </div>
+          <div class="ts-toggle">▼</div>
+        </div>
+        <div class="ts-body">
+          <div class="ts-meta-row">
+            <span><strong>Project:</strong> CBO 3.4</span>
+            <span><strong>Req:</strong> 4.5.23</span>
+            <span><strong>Author:</strong> Sanjana S · Approved by Keshava: 21/04/2025</span>
+          </div>
+          <div class="ts-preconditions">
+            <strong>Pre-conditions:</strong> Internet connection; Manager &amp; Customer credentials available; system date change steps documented.<br>
+            <strong>Test Data:</strong> Interest rate 2% · Activation fee ₹250
+          </div>
+          <div class="ts-step-table-wrap">
+            <table class="ts-step-table">
+              <thead><tr><th>Step</th><th>Action</th><th>Input</th><th>Expected Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Open browser, enter URL</td><td>https://www.cbo.login.jsp</td><td>Login page displayed</td></tr>
+                <tr><td>2</td><td>Login as Customer A</td><td>UN: Customer / PWD: Cust@90</td><td>Home page displayed</td></tr>
+                <tr><td>3</td><td>Click 'OD' button</td><td>N/A</td><td>OD page displayed</td></tr>
+                <tr><td>4</td><td>Click 'Apply OD' button</td><td>N/A</td><td>Apply OD page displayed</td></tr>
+                <tr><td>5</td><td>Enter OD amount and click Apply</td><td>Amount: ₹20000</td><td>Confirmation message displayed</td></tr>
+                <tr><td>6</td><td>Logout as Customer A</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>7</td><td>Login as Bank Manager</td><td>UN: Manager / PWD: Mngr@90</td><td>Home page displayed</td></tr>
+                <tr><td>8</td><td>Click 'Pending OD'</td><td>N/A</td><td>Pending OD page displayed</td></tr>
+                <tr><td>9</td><td>Select Customer A checkbox → click Approve</td><td>N/A</td><td>Confirmation message displayed</td></tr>
+                <tr><td>10</td><td>Logout as Manager</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>11</td><td>Login as Customer A</td><td>UN: Customer / PWD: Cust@90</td><td>Home page displayed</td></tr>
+                <tr><td>12</td><td>Click 'OD' → 'OD Balance'</td><td>N/A</td><td>OD Balance page shows ₹20000</td></tr>
+                <tr><td>13</td><td>Logout</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>14</td><td>Change system date by 1 month (per pre-condition)</td><td>—</td><td>System date advanced</td></tr>
+                <tr><td>15</td><td>Login as Customer A again</td><td>UN: Customer / PWD: Cust@90</td><td>Home page displayed</td></tr>
+                <tr><td>16</td><td>Check OD Balance after 1 month</td><td>N/A</td><td>OD Balance = ₹20000 + ₹400 (2% ROI) + ₹250 (fee) = <strong>₹20650</strong></td></tr>
+                <tr><td>17</td><td>Logout</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>18</td><td>Login as Bank Manager</td><td>UN: Manager / PWD: Mngr@90</td><td>Home page displayed</td></tr>
+                <tr><td>19</td><td>Navigate to OD, enter Customer A account + ₹650 → Deposit</td><td>ACC: Cust A / Amount: ₹650</td><td>Confirmation message displayed</td></tr>
+                <tr><td>20</td><td>Logout as Manager</td><td>N/A</td><td>Login page displayed</td></tr>
+                <tr><td>21</td><td>Login as Customer A</td><td>UN: Customer / PWD: Cust@90</td><td>Home page displayed</td></tr>
+                <tr><td>22</td><td>Check OD Balance</td><td>N/A</td><td>OD Balance shows ₹20650</td></tr>
+                <tr><td>23</td><td>Click 'Repay OD' → enter full amount</td><td>Amount: ₹20650</td><td>Confirmation message displayed</td></tr>
+                <tr><td>24</td><td>Check OD Balance after repayment</td><td>N/A</td><td>OD Balance = <strong>₹0000</strong></td></tr>
+                <tr><td>25</td><td>Logout</td><td>N/A</td><td>Login page displayed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label reveal">// 04 — Background</p>
+  <h2 class="section-title reveal">Education &<br><em style="font-style:italic;color:var(--accent)">Training</em></h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 – 2025</div>
+      <div class="timeline-org">QSpiders, Bangalore</div>
+      <div class="timeline-role">Software Testing Full Stack with Data Analytics / SDET</div>
+      <div class="timeline-text">Intensive training in manual testing, Selenium automation (Python), SQL, Agile methodologies, JIRA, and data analytics. Completed real-world testing projects across e-commerce and banking domains.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2021 – 2023</div>
+      <div class="timeline-org">Amrita School of Arts and Science, Mysore</div>
+      <div class="timeline-role">Master of Computer Applications (MCA)</div>
+      <div class="timeline-text">Advanced study in computer applications, software development, and research. Published research in internationally indexed conferences during this period.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2017 – 2021</div>
+      <div class="timeline-org">Yuvaraja's College, Mysore</div>
+      <div class="timeline-role">B.Sc. (Bachelor of Science)</div>
+      <div class="timeline-text">Foundation in science and computing that led to a career in software quality assurance.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <p class="section-label reveal">// 05 — Recognition</p>
+  <h2 class="section-title reveal">Achievements &<br><em style="font-style:italic;color:var(--accent)">Publications</em></h2>
+  <div class="achieve-grid">
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-title">IEEE ICCEM 2023 — Paper Presentation</div>
+      <div class="achieve-sub">International Conference on Cloud Computing in Emerging Markets · Student Showcase</div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">📄</div>
+      <div class="achieve-title">PReMI 2023 — Scopus Indexed Publication</div>
+      <div class="achieve-sub">Pattern Recognition and Machine Intelligence · Successfully Indexed in Scopus Journal</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">// 06 — Connect</p>
+  <h2 class="section-title reveal">Get In<br><em style="font-style:italic;color:var(--accent)">Touch</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <a href="mailto:sanjana.suresh5899@gmail.com" class="contact-item-value">sanjana.suresh5899@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <a href="tel:+919483791003" class="contact-item-value">+91 94837 91003</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <span class="contact-item-value">Mysore, Karnataka, India</span>
+        </div>
+      </div>
+    </div>
+    <div class="cert-section reveal">
+      <div class="cert-title">// Certifications</div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-item-text">
+          Software Testing Full Stack (Python) with Data Analytics
+          <em>PySpiders · Certified</em>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot" style="background:var(--accent3)"></div>
+        <div class="cert-item-text">
+          ISTQB Foundation Level Certification
+          <em style="color:var(--accent3)">In Progress</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Sanjana S.</div>
+  <div class="footer-copy">QA Engineer · Mysore, India · Open to Opportunities</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Test suite card toggle
+  function toggleTS(card) {
+    card.classList.toggle('open');
+  }
+
+  // Test case filter
+  const filterBtns = document.querySelectorAll('.tc-filter-btn');
+  const tcRows = document.querySelectorAll('#tc-table tbody tr');
+  const tcCount = document.getElementById('tc-count');
+  const total = tcRows.length;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      let visible = 0;
+      tcRows.forEach(row => {
+        if (filter === 'all' || row.dataset.type === filter) {
+          row.classList.remove('hidden');
+          visible++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+      tcCount.textContent = `Showing ${visible} of ${total} test cases`;
+    });
+  });
+</script>
+</body>
+</html>
